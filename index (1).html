@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Shelf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Share Shelf</h1>
+        <p>Donate unused items to support flood, drought, and famine affected communities.</p>
+    </header>
+
+    <!-- Guided Donation Form -->
+    <section class="form-container">
+        <form id="donationForm">
+            <div class="form-step active" data-step="1">
+                <h2>Step 1: Your Name</h2>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+                <button type="button" class="next">Next</button>
+            </div>
+            
+            <div class="form-step" data-step="2">
+                <h2>Step 2: Contact Information</h2>
+                <input type="text" id="contact" placeholder="Phone or Email" required>
+                <button type="button" class="prev">Back</button>
+                <button type="button" class="next">Next</button>
+            </div>
+
+            <div class="form-step" data-step="3">
+                <h2>Step 3: Item & Quantity</h2>
+                <input type="text" id="item" placeholder="Item Name" required>
+                <input type="number" id="quantity" placeholder="Quantity" required>
+                <button type="button" class="prev">Back</button>
+                <button type="button" class="next">Next</button>
+            </div>
+
+            <div class="form-step" data-step="4">
+                <h2>Step 4: Condition & Notes</h2>
+                <input type="text" id="condition" placeholder="New / Used / Good Condition" required>
+                <textarea id="notes" placeholder="Optional notes"></textarea>
+                <button type="button" class="prev">Back</button>
+                <button type="button" class="next">Next</button>
+            </div>
+
+            <div class="form-step" data-step="5">
+                <h2>Step 5: Confirm & Submit</h2>
+                <p>Please confirm your donation details and submit.</p>
+                <button type="button" class="prev">Back</button>
+                <button type="submit">Submit Donation</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Registered Lists Section -->
+    <section>
+        <h2>Registered Lists</h2>
+        <div id="donationList" class="card-container"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
