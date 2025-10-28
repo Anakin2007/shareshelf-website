@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ShareShelf — Giving a Second Life to Your Things</title>
+<link rel="icon" href="data:;base64,iVBORw0KGgo=">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="branding">
+      <img src="hands.svg" alt="Helping hands" class="logo"/>
+      <div>
+        <h1>ShareShelf</h1>
+        <p class="tag">Giving a second life to your things — hope, dignity, community.</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button onclick="show('home')">Home</button>
+      <button onclick="show('donate')">Donate</button>
+      <button onclick="show('volunteer')">Join as Volunteer</button>
+      <button onclick="show('registered')">Registered Lists</button>
+      <button onclick="show('contact')">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="card">
+      <div class="hero">
+        <svg class="hero-illustration" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="31" fill="#E9DCC7"/>
+          <path d="M22 30c-2-3-5-6-6-8-1-3 1-6 5-6 3 0 4 3 4 5" stroke="#2E4530" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M42 30c2-3 5-6 6-8 1-3-1-6-5-6-3 0-4 3-4 5" stroke="#2E4530" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h2>Welcome — Share what you can, change someone's life.</h2>
+          <p class="small">Donate clean, usable items and volunteers will help collect and distribute to affected communities.</p>
+        </div>
+      </div>
+
+      <h3>What You Can Donate</h3>
+      <div class="grid" id="what-you-can-donate"></div>
+    </section>
+
+    <section id="donate" class="card hidden">
+      <h2>Donate — Guided (5 steps)</h2>
+      <form id="donationWizard" class="wizard" autocomplete="off">
+        <div class="steps">
+          <div class="step active" data-step="1">
+            <h3>Step 1 — Your Details</h3>
+            <label>Full name<input id="d_name" required></label>
+            <label>Email or phone<input id="d_contact" required></label>
+            <div class="actions"><button type="button" class="next">Next</button></div>
+          </div>
+
+          <div class="step" data-step="2">
+            <h3>Step 2 — Item</h3>
+            <label>Item name<input id="d_item" required></label>
+            <label>Quantity<input id="d_quantity" type="number" min="1" value="1" required></label>
+            <div class="actions"><button type="button" class="prev">Back</button><button type="button" class="next">Next</button></div>
+          </div>
+
+          <div class="step" data-step="3">
+            <h3>Step 3 — Condition & Category</h3>
+            <label>Category
+              <select id="d_category">
+                <option>Clothes</option>
+                <option>Books & Stationery</option>
+                <option>Utensils & Household Items</option>
+                <option>Toys</option>
+                <option>Footwear</option>
+                <option>Blankets</option>
+                <option>Hygiene Kits</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Condition
+              <select id="d_condition">
+                <option>New</option><option>Good</option><option>Fair</option><option>Needs Cleaning</option>
+              </select>
+            </label>
+            <div class="actions"><button type="button" class="prev">Back</button><button type="button" class="next">Next</button></div>
+          </div>
+
+          <div class="step" data-step="4">
+            <h3>Step 4 — Pickup or Drop-off</h3>
+            <label>Pickup from home?
+              <select id="d_pickup">
+                <option value="yes">Yes — Home Pickup</option>
+                <option value="no">No — I will drop</option>
+              </select>
+            </label>
+            <label id="addressLabel">Pickup Address (if pickup)<textarea id="d_address" rows="3"></textarea></label>
+            <div class="drop-note" id="drop_note"><strong>Drop-off location:</strong> Nearby community hall in your city — 9:00 AM to 7:00 PM</div>
+            <div class="actions"><button type="button" class="prev">Back</button><button type="button" class="next">Next</button></div>
+          </div>
+
+          <div class="step" data-step="5">
+            <h3>Step 5 — Confirm & Submit</h3>
+            <div id="confirmSummary" class="summary"></div>
+            <div class="actions"><button type="button" class="prev">Back</button><button type="submit" class="primary">Submit Donation</button></div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="volunteer" class="card hidden">
+      <h2>Join as Volunteer</h2>
+      <form id="volForm" enctype="multipart/form-data">
+        <label>Full name<input id="v_name" required></label>
+        <label>Email or phone<input id="v_contact" required></label>
+        <label>Age<input id="v_age" type="number" min="16" required></label>
+        <label>City<input id="v_city" required></label>
+        <label>Preferred role
+          <select id="v_role">
+            <option>Pickup Helper</option><option>Sorting & Packing</option><option>Awareness & Distribution</option><option>Other</option>
+          </select>
+        </label>
+        <label>ID proof (jpg/png/pdf)<input id="v_file" type="file" accept=".jpg,.jpeg,.png,.pdf"></label>
+        <div class="actions"><button type="submit" class="primary">Register as Volunteer</button></div>
+      </form>
+    </section>
+
+    <section id="registered" class="card hidden">
+      <h2>Registered Lists</h2>
+      <h3>Donations</h3>
+      <div id="donationCards" class="card-container"></div>
+      <h3 style="margin-top:18px">Volunteers</h3>
+      <div id="volunteerCards" class="card-container"></div>
+    </section>
+
+    <section id="contact" class="card hidden">
+      <h2>Contact Us</h2>
+      <p>For enquiries email: <a href="mailto:venomus102@gmail.com">venomus102@gmail.com</a></p>
+      <form id="contactForm">
+        <label>Your name<input id="c_name"></label>
+        <label>Message<textarea id="c_msg"></textarea></label>
+        <div class="actions"><button type="submit" class="primary">Send</button></div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="watermark">© RJMOS</div>
+    <div class="small">ShareShelf — giving a second life to your things.</div>
+  </footer>
+</div>
+
+<!-- popup & confetti -->
+<div id="popup" class="popup" role="dialog" aria-hidden="true"><h3>Thanks for the donation, the people that will have these will be grateful, God bless you</h3></div>
+<div id="confetti" class="confetti"></div>
+
+<!-- Firebase compat SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+
+<script>
+const firebaseConfig = {apiKey: "AIzaSyDlRSY_z3xQ4x1q1WP8VcRUR6CMKiN9fJ8", authDomain: "share-shelf-a99ae.firebaseapp.com", projectId: "share-shelf-a99ae", storageBucket: "share-shelf-a99ae.firebasestorage.app", messagingSenderId: "626250161739", appId: "1:626250161739:web:2f4b8871b56e9ccba677ce", measurementId: "G-892VBTD87Z"};
+firebase.initializeApp(firebaseConfig);
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
